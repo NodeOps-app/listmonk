@@ -206,8 +206,8 @@ func jsonForTpl(v any) template.JS {
 // GetPublicLists returns the list of public lists with minimal fields
 // required to submit a subscription.
 func (a *App) GetPublicLists(c *echo.Context) error {
-	// Get all public lists.
-	lists, err := a.core.GetLists(models.ListTypePublic, models.ListStatusActive, true, nil)
+	// Get every active list; the page asks the visitor which one to join.
+	lists, err := a.core.GetLists("", models.ListStatusActive, true, nil)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, a.i18n.T("public.errorFetchingLists"))
 	}
