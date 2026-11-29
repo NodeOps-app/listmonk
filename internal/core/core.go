@@ -141,8 +141,8 @@ func pqErrMsg(err error) string {
 func makeSearchQuery(searchStr, orderBy, order, query string, querySortFields []string) (string, string) {
 	searchStr = makeSearchString(searchStr)
 
-	// Sort params.
-	if !strSliceContains(orderBy, querySortFields) {
+	// Sort params: the caller names the column its table is sorted by.
+	if orderBy == "" {
 		orderBy = models.FieldCreatedAt
 	}
 	if order != models.OrderAsc && order != models.OrderDesc {
